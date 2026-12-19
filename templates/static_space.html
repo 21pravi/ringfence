@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RingFence - scam-SIM and victim detection console</title>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<style>
+  :root {
+    --bg: #f6f6f4; --surface: #ffffff; --line: #e7e7e7; --text: #191919; --text2: #666666; --text3: #9c9c9c;
+    --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600;
+    --critical: #dc3c3d; --serious: #f18a59; --warning: #fbb315;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 28px 24px 60px; }
+  header h1 { font-size: 28px; margin: 0; letter-spacing: -0.02em; }
+  header h1 span { color: var(--s1); }
+  header p { margin: 6px 0 0; color: var(--text2); max-width: 900px; }
+  .links { margin-top: 10px; font-size: 13px; }
+  .links a { color: var(--s1); text-decoration: none; margin-right: 16px; }
+  .links a:hover { text-decoration: underline; }
+  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 22px 0 18px; }
+  .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .kpi b { display: block; font-size: 26px; letter-spacing: -0.02em; }
+  .kpi small { color: var(--text2); font-size: 12.5px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+         border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+  .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+  .tabs button { border: 0; background: none; padding: 10px 14px; font: inherit; color: var(--text2);
+                 cursor: pointer; border-bottom: 2px solid transparent; }
+  .tabs button.on { color: var(--text); border-bottom-color: var(--s1); font-weight: 600; }
+  .key { font-size: 13px; color: var(--text2); display: flex; gap: 6px; align-items: center; cursor: pointer; }
+  .pane { display: none; } .pane.on { display: block; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(320px, 1fr); gap: 16px; align-items: start; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .card h3 { margin: 0 0 8px; font-size: 15px; }
+  .muted { color: var(--text2); font-size: 13px; }
+  .controls { display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; align-items: center; }
+  select { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  .tbl { max-height: 560px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th { position: sticky; top: 0; background: #fafafa; text-align: left; font-weight: 600; color: var(--text2);
+       padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 8px 10px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+  tbody tr { cursor: pointer; } tbody tr:hover { background: #f5f9ff; } tbody tr.sel { background: #eaf2fd; }
+  td.num { font-family: var(--mono); white-space: nowrap; }
+  td.why { color: var(--text2); min-width: 240px; }
+  #t-sims td:nth-child(5) { max-width: 120px; word-break: break-all; }
+  .tier { display: inline-flex; gap: 5px; align-items: center; white-space: nowrap; font-size: 12px; font-weight: 600; }
+  .tier i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .t-suspend_and_reverify i { background: var(--critical); } .t-reverify i { background: var(--serious); }
+  .t-watchlist i { background: var(--warning); }
+  .ak { font-size: 12px; white-space: nowrap; } .ak.s { color: #b3261e; font-weight: 600; } .ak.l { color: var(--text2); }
+  .reasons { margin: 6px 0 12px; padding-left: 18px; } .reasons li { margin: 3px 0; }
+  .sig td { padding: 5px 8px; } .sig td:nth-child(2), .sig td:nth-child(3) { font-family: var(--mono); text-align: right; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--text2); margin: 4px 0 6px; }
+  .legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+                         margin-right: 5px; background: var(--c); vertical-align: 0; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+  .about { max-width: 900px; } .about table { margin: 10px 0; } .about td, .about th { border: 1px solid var(--line); }
+  .note { background: #fff8e6; border: 1px solid #f6e3b1; border-radius: 10px; padding: 10px 14px; font-size: 13px; margin-bottom: 14px; }
+  code { font-family: var(--mono); background: #f2f2f2; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } .kpis { grid-template-columns: repeat(2, 1fr); }
+                              .stats { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Ring<span>Fence</span></h1>
+    <p><b>Catching scam-calling SIMs, and the people they are calling, from telecom metadata alone.</b>
+       No call audio, no SMS text: only who called whom, when, for how long, from which cell and handset.
+       All data is synthetic (RingFence-CDR-IN).</p>
+    <div class="links" id="links"></div>
+  </header>
+  <div class="kpis" id="kpis"></div>
+  <div class="bar">
+    <div class="tabs" id="tabs">
+      <button data-t="console" class="on">Scam-SIM console</button>
+      <button data-t="rings">Ring explorer</button>
+      <button data-t="victims">Victim alerts</button>
+      <button data-t="unseen">Unseen network</button>
+      <button data-t="about">How it works</button>
+    </div>
+    <label class="key"><input type="checkbox" id="truth"> Show answer key (synthetic ground truth)</label>
+  </div>
+
+  <section class="pane on" id="p-console">
+    <div class="grid">
+      <div>
+        <div class="controls">
+          <select id="f-tier">
+            <option value="flag">Re-verify or above</option>
+            <option value="suspend_and_reverify">Suspend + re-verify</option>
+            <option value="reverify">Re-verify</option>
+            <option value="watchlist">Watchlist</option>
+          </select>
+          <select id="f-seg">
+            <option value="">All segments</option><option>personal</option><option>business</option><option>enterprise</option>
+          </select>
+          <span class="muted" id="c-count"></span>
+        </div>
+        <div class="tbl"><table id="t-sims"></table></div>
+      </div>
+      <div class="card" id="sim-detail"><h3>Pick a SIM</h3><p class="muted">Click any row to see why it was flagged and how it compares with a typical legitimate user.</p></div>
+    </div>
+  </section>
+
+  <section class="pane" id="p-rings">
+    <div class="controls"><select id="f-ring"></select><span class="muted">Flagged SIMs linked by shared handset, shared lead list, coordination calls, or same retailer AND number block.</span></div>
+    <div class="grid">
+      <div class="card"><div class="legend" id="ring-legend"></div><div id="ring-plot" style="height:480px"></div></div>
+      <div class="tbl"><table id="t-ring"></table></div>
+    </div>
+  </section>
+
+  <section class="pane" id="p-victims">
+    <p class="muted" style="margin-top:0">Subscriber-days where someone looks like they are being held on a scam call. Budget: 1 alert per 1,000 subscriber-days. Click a row for the timeline.</p>
+    <div class="grid">
+      <div class="tbl"><table id="t-vict"></table></div>
+      <div class="card"><h3 id="v-title">Pick an alert</h3><div id="v-plot1" style="height:210px"></div><div id="v-plot2" style="height:210px"></div></div>
+    </div>
+  </section>
+
+  <section class="pane" id="p-unseen">
+    <div class="note">The full pipeline (features, risk, tiers, rings, victim alerts) run on an <b>independent network the models never saw</b> (different seed and size). To score your own CDR export, run the interactive app locally: <code>python release/hf_space/app.py</code> (see the GitHub repo).</div>
+    <div class="stats" id="u-stats"></div>
+    <div class="tbl"><table id="t-unseen"></table></div>
+  </section>
+
+  <section class="pane" id="p-about"><div class="card about" id="about"></div></section>
+</div>
+
+<script>
+const D = /*__DATA__*/null;
+const TIER = {suspend_and_reverify: "Suspend + re-verify", reverify: "Re-verify", watchlist: "Watchlist", none: "No action"};
+const TYPE_COL = {digital_arrest: "#257de0", investment_task: "#f47230", kyc_robocall: "#00b894", simbox_bypass: "#f2a600"};
+const nice = s => (s || "").replaceAll("_", " ");
+const pct = (x, d = 0) => (100 * x).toFixed(d) + "%";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const $ = id => document.getElementById(id);
+const truth = () => $("truth").checked;
+const tierHTML = t => `<span class="tier t-${t}"><i></i>${TIER[t]}</span>`;
+const akHTML = (scam, stype, arch, ev) => scam ? `<span class="ak s">SCAM: ${nice(stype)}${ev ? " (evasive)" : ""}</span>`
+                                               : `<span class="ak l">legit: ${nice(arch)}</span>`;
+const plotCfg = {displayModeBar: false, responsive: true};
+const axis = {gridcolor: "#e7e7e7", zeroline: false, tickfont: {color: "#666"}, titlefont: {color: "#666"}};
+
+// ---------- header
+$("links").innerHTML = Object.entries(D.links).map(([k, v]) => `<a href="${v}" target="_blank" rel="noopener">${k} &#8599;</a>`).join("");
+const k = D.kpi;
+$("kpis").innerHTML = [
+  [k.test_scam, "scam SIMs in unseen test rings"], [pct(k.recall), "caught (re-verify tier or above)"],
+  [pct(k.recall_ev), "of low-and-slow evasive rings caught"], [pct(k.fpr, 1), "of legit users actioned (~1% in every group)"],
+  [pct(k.da_day1), "of digital-arrest victims alerted on day 1"]
+].map(([v, l]) => `<div class="kpi"><b>${v}</b><small>${l}</small></div>`).join("");
+
+// ---------- tabs
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === "p-" + b.dataset.t));
+  if (b.dataset.t === "rings") drawRing();
+  if (b.dataset.t === "victims" && curV != null) drawVictim(curV);
+});
+
+// ---------- console
+let simRows = [];
+function renderSims() {
+  const t = $("f-tier").value, seg = $("f-seg").value;
+  simRows = D.sims.filter(r => (t === "flag" ? (r.tier === "suspend_and_reverify" || r.tier === "reverify") : r.tier === t) && (!seg || r.seg === seg));
+  $("c-count").textContent = simRows.length + " SIMs";
+  const head = `<thead><tr><th>Number</th><th>Risk</th><th>Action</th><th>Likely type</th><th>Group</th><th>Why</th>${truth() ? "<th>Answer key</th>" : ""}</tr></thead>`;
+  const body = simRows.slice(0, 400).map((r, i) => `<tr data-i="${i}"><td class="num">${r.n}</td><td class="num">${r.risk.toFixed(1)}</td>
+     <td>${tierHTML(r.tier)}</td><td>${nice(r.type)}</td><td class="muted">${esc(r.group)}</td><td class="why">${esc(r.why).replaceAll(" | ", "<br>")}</td>
+     ${truth() ? `<td>${akHTML(r.scam, r.stype, r.arch, r.ev)}</td>` : ""}</tr>`).join("");
+  $("t-sims").innerHTML = head + "<tbody>" + body + "</tbody>";
+  $("t-sims").querySelectorAll("tbody tr").forEach(tr => tr.onclick = () => {
+    $("t-sims").querySelectorAll("tr.sel").forEach(x => x.classList.remove("sel")); tr.classList.add("sel");
+    simDetail(simRows[+tr.dataset.i]);
+  });
+}
+function simDetail(r) {
+  const sig = D.detail_keys.map((key, j) => `<tr><td>${nice(key)}</td><td>${fmt(r.sig[j])}</td><td>${fmt(D.legit_median[key])}</td></tr>`).join("");
+  $("sim-detail").innerHTML = `<h3 style="font-family:var(--mono)">${r.n}</h3>
+    <div style="margin-bottom:6px">${tierHTML(r.tier)} &nbsp;<span class="muted">risk ${r.risk.toFixed(1)} / 100 · likely ${nice(r.type)} · group <code>${esc(r.group)}</code></span></div>
+    ${truth() ? `<div style="margin:6px 0">${akHTML(r.scam, r.stype, r.arch, r.ev)}</div>` : ""}
+    <b>Top reasons</b><ul class="reasons">${r.why.split(" | ").map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+    <table class="sig"><thead><tr><th>Signal</th><th style="text-align:right">This SIM</th><th style="text-align:right">Typical legit</th></tr></thead><tbody>${sig}</tbody></table>`;
+}
+function fmt(x) { if (x == null) return "-"; const a = Math.abs(x); return a >= 100 ? Math.round(x).toLocaleString() : a >= 1 ? x.toFixed(1) : x.toFixed(3); }
+$("f-tier").onchange = renderSims; $("f-seg").onchange = renderSims;
+
+// ---------- rings
+$("f-ring").innerHTML = D.rings.map((r, i) => `<option value="${i}">Ring ${r.id} · ${r.size} SIMs · likely ${nice(r.type)}</option>`).join("");
+$("f-ring").onchange = drawRing;
+function drawRing() {
+  const r = D.rings[+$("f-ring").value]; if (!r) return;
+  const ex = [], ey = [];
+  r.edges.forEach(([a, b]) => { ex.push(r.nodes[a].x, r.nodes[b].x, null); ey.push(r.nodes[a].y, r.nodes[b].y, null); });
+  const col = r.nodes.map(n => truth() ? (n.scam ? "#257de0" : "#f47230") : (TYPE_COL[n.type] || "#9c9c9c"));
+  $("ring-legend").innerHTML = truth()
+    ? `<span style="--c:#257de0">scam SIM</span><span style="--c:#f47230">legit SIM swept in</span>`
+    : Object.entries(TYPE_COL).map(([t, c]) => `<span style="--c:${c}">${nice(t)}</span>`).join("") + `<span class="muted">colour = likely scam type</span>`;
+  Plotly.react("ring-plot", [
+    {x: ex, y: ey, mode: "lines", line: {color: "#cfcfcf", width: 1}, hoverinfo: "skip"},
+    {x: r.nodes.map(n => n.x), y: r.nodes.map(n => n.y), mode: "markers",
+     marker: {size: 14, color: col, line: {color: "#fff", width: 2}},
+     text: r.nodes.map(n => `<b>${n.n}</b><br>${TIER[n.tier]} · ${nice(n.type)}<br>${esc(n.why)}<br>links: ${n.links || "-"}`),
+     hovertemplate: "%{text}<extra></extra>"}
+  ], {showlegend: false, margin: {l: 10, r: 10, t: 10, b: 10}, xaxis: {visible: false}, yaxis: {visible: false},
+      plot_bgcolor: "#fff", paper_bgcolor: "#fff", hoverlabel: {bgcolor: "#fff", font: {color: "#191919"}}}, plotCfg);
+  $("t-ring").innerHTML = `<thead><tr><th>Number</th><th>Action</th><th>Likely type</th><th>Links</th>${truth() ? "<th>Answer key</th>" : ""}</tr></thead><tbody>` +
+    r.nodes.map(n => `<tr><td class="num">${n.n}</td><td>${tierHTML(n.tier)}</td><td>${nice(n.type)}</td><td class="muted">${n.links}</td>
+    ${truth() ? `<td>${n.scam ? '<span class="ak s">scam</span>' : '<span class="ak l">legit</span>'}</td>` : ""}</tr>`).join("") + "</tbody>";
+}
+
+// ---------- victims
+let curV = null;
+function renderVictims() {
+  $("t-vict").innerHTML = `<thead><tr><th>Subscriber</th><th>Day</th><th>Score</th><th>Minutes on call</th><th>Counterparty called</th><th>Counterparty risk</th><th>Calls to contacts vs usual</th>${truth() ? "<th>Answer key</th>" : ""}</tr></thead><tbody>` +
+    D.victims.map((v, i) => `<tr data-i="${i}" class="${i === curV ? "sel" : ""}"><td class="num">${v.n}</td><td class="num">${v.day}</td><td class="num">${v.score.toFixed(2)}</td>
+      <td class="num">${v.min}</td><td class="num">${v.fan.toLocaleString()} people</td><td class="num">${v.cprisk < 0 ? "other operator" : v.cprisk.toFixed(3)}</td><td class="num">${v.iso.toFixed(2)}x</td>
+      ${truth() ? `<td>${v.vt ? `<span class="ak s">victim: ${nice(v.vt)}</span>` : '<span class="ak l">not a victim</span>'}</td>` : ""}</tr>`).join("") + "</tbody>";
+  $("t-vict").querySelectorAll("tbody tr").forEach(tr => tr.onclick = () => { curV = +tr.dataset.i; renderVictims(); drawVictim(curV); });
+}
+function drawVictim(i) {
+  const v = D.victims[i], days = [...Array(28).keys()];
+  $("v-title").textContent = `${v.n} · alert on day ${v.day}`;
+  const shape = {type: "line", x0: v.day, x1: v.day, yref: "paper", y0: 0, y1: 1, line: {color: "#666", dash: "dash", width: 1.5}};
+  const base = {margin: {l: 48, r: 10, t: 28, b: 30}, plot_bgcolor: "#fff", paper_bgcolor: "#fff", shapes: [shape],
+                xaxis: {...axis, range: [-0.5, 27.5]}, bargap: 0.35};
+  Plotly.react("v-plot1", [{x: days, y: v.tl_min, type: "bar", marker: {color: "#f47230"}, hovertemplate: "day %{x}: %{y} min<extra></extra>"}],
+    {...base, title: {text: "Minutes on long calls with new numbers", font: {size: 13, color: "#191919"}, x: 0, xanchor: "left"}, yaxis: {...axis}}, plotCfg);
+  Plotly.react("v-plot2", [{x: days, y: v.tl_calls, mode: "lines+markers", line: {color: "#257de0", width: 2}, marker: {size: 6},
+     hovertemplate: "day %{x}: %{y} calls<extra></extra>"}],
+    {...base, title: {text: "Calls placed to known contacts (dashed line = alert)", font: {size: 13, color: "#191919"}, x: 0, xanchor: "left"}, yaxis: {...axis, rangemode: "tozero"}}, plotCfg);
+}
+
+// ---------- unseen network
+function renderUnseen() {
+  const s = D.sample;
+  $("u-stats").innerHTML = [
+    [`${s.sims.toLocaleString()} SIMs`, `${(s.calls / 1e6).toFixed(1)}M calls scored in ${s.secs}s`],
+    [pct(s.recall), `of ${s.n_scam} scam SIMs caught`], [pct(s.fpr, 2), "of legit SIMs actioned"],
+    [`${s.victims_alerted} / ${s.victims}`, `victims alerted (${s.alerts} alerts, ${s.rings} rings found)`]
+  ].map(([v, l]) => `<div class="kpi"><b>${v}</b><small>${l}</small></div>`).join("");
+  $("t-unseen").innerHTML = `<thead><tr><th>Number</th><th>Risk</th><th>Action</th><th>Likely type</th><th>Why</th>${truth() ? "<th>Answer key</th>" : ""}</tr></thead><tbody>` +
+    s.rows.map(r => `<tr><td class="num">${r.n}</td><td class="num">${r.risk.toFixed(1)}</td><td>${tierHTML(r.tier)}</td><td>${nice(r.type)}</td>
+    <td class="why">${esc(r.why).replaceAll(" | ", "<br>")}</td>${truth() ? `<td>${akHTML(r.scam, r.stype, r.arch, false)}</td>` : ""}</tr>`).join("") + "</tbody>";
+}
+
+$("about").innerHTML = marked.parse(D.about);
+$("truth").onchange = () => { renderSims(); renderVictims(); renderUnseen(); if ($("p-rings").classList.contains("on")) drawRing(); };
+renderSims(); renderVictims(); renderUnseen();
+</script>
+</body>
+</html>

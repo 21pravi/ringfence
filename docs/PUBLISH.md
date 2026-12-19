@@ -44,7 +44,7 @@ git push -u origin main
 python -m scripts.publish_hf --hf-user <HF_USERNAME>
 ```
 
-The Space builds in 2–4 minutes. On the "Score a network" tab, click **Score network** to check it works.
+The Space is a free static dashboard: the full console with precomputed results, live within a minute. Hugging Face charges for Python (Gradio) Spaces, so the interactive app that scores uploaded CDR files runs locally instead, with `python release/hf_space/app.py`.
 
 ## 4. Kaggle (dataset, then notebook)
 
