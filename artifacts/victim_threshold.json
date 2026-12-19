@@ -1,0 +1,29 @@
+{
+  "threshold_raw_score": -0.49380299729294197,
+  "budget": "1 alert per 1,000 subscriber-days",
+  "features": [
+    "sim_age_days",
+    "segment_business",
+    "cp_minutes",
+    "cp_calls",
+    "cp_max_min",
+    "cp_inbound_share",
+    "cp_prior_days",
+    "cp_first_seen_ago",
+    "cp_streak_days",
+    "cp_onnet",
+    "cp_sim_age",
+    "cp_fanout_out",
+    "cp_fanout_in",
+    "cp_out_per_day",
+    "cp_median_dur",
+    "cp_partners_today",
+    "long_min_total",
+    "n_long_cps",
+    "n_parties_today",
+    "isolation_ratio",
+    "contacts_unanswered_frac",
+    "first_long_hour",
+    "cp_risk"
+  ]
+}

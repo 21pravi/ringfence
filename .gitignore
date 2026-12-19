@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+# large / regenerable (hosted on Hugging Face + Kaggle; `make all` rebuilds them)
+data/*.parquet
+app/sample_world/*.parquet
+release/
+artifacts/test_predictions_*.parquet
+artifacts/sim_risk_scores.parquet
+artifacts/train_log.json

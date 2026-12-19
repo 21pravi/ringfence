@@ -1,0 +1,8 @@
+{
+  "GITHUB_URL": "https://github.com/21pravi/ringfence",
+  "HF_DATASET_URL": "https://huggingface.co/datasets/praviveek/ringfence-cdr-in",
+  "HF_MODEL_URL": "https://huggingface.co/praviveek/ringfence-scam-sim-detector",
+  "HF_SPACE_URL": "https://huggingface.co/spaces/praviveek/ringfence-console",
+  "KAGGLE_DATASET_URL": "https://www.kaggle.com/datasets/praviveek/ringfence-cdr-in",
+  "KAGGLE_NOTEBOOK_URL": "https://www.kaggle.com/code/praviveek/ringfence-scam-sim-and-victim-detection"
+}

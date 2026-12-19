@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "scale": 1.0,
+  "n_days": 28,
+  "start_date": "2026-09-01",
+  "n_sims": 19744,
+  "n_scam_sims": 454,
+  "n_rings": 39,
+  "n_evasive_rings": 9,
+  "n_calls": 8517517,
+  "n_victim_sessions": 187,
+  "n_onnet_victims": 111,
+  "generated_in_s": 83.1
+}

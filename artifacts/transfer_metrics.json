@@ -1,0 +1,29 @@
+{
+  "seed": 2027,
+  "scale": 0.25,
+  "n_sims": 4935,
+  "n_scam": 113,
+  "pr_auc": 0.9866954631557053,
+  "reverify_or_above": {
+    "recall": 1.0,
+    "fpr_legit": 0.009746992948983823,
+    "recall_evasive": 1.0,
+    "fpr_by_archetype": {
+      "corporate_bulk": 0.0,
+      "elderly": 0.008,
+      "field_sales_agent": 0.0154,
+      "gig_delivery": 0.0044,
+      "new_sim_legit": 0.0178,
+      "personal": 0.0105,
+      "registered_telemarketer": 0.0,
+      "small_business": 0.0044
+    }
+  },
+  "victim_alerts": {
+    "alerts": 104,
+    "alerts_on_true_victims": 85,
+    "victims": 28,
+    "victims_alerted": 26,
+    "subscriber_days": 101262
+  }
+}

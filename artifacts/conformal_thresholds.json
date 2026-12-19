@@ -1,0 +1,78 @@
+{
+  "tiers": [
+    {
+      "name": "suspend_and_reverify",
+      "alpha": 0.002
+    },
+    {
+      "name": "reverify",
+      "alpha": 0.01
+    },
+    {
+      "name": "watchlist",
+      "alpha": 0.05
+    }
+  ],
+  "thresholds": {
+    "business|cold_caller": {
+      "suspend_and_reverify": "inf",
+      "reverify": 0.00013409033463870402,
+      "watchlist": 8.633716816635104e-05,
+      "n_calib": 325
+    },
+    "business|regular": {
+      "suspend_and_reverify": "inf",
+      "reverify": 7.050210131931546e-05,
+      "watchlist": 1.9479497713784623e-05,
+      "n_calib": 215
+    },
+    "enterprise|cold_caller": {
+      "suspend_and_reverify": "inf",
+      "reverify": "inf",
+      "watchlist": 0.0021803148096558446,
+      "n_calib": 75
+    },
+    "enterprise|low_volume": {
+      "suspend_and_reverify": "inf",
+      "reverify": "inf",
+      "watchlist": "inf",
+      "n_calib": 1
+    },
+    "enterprise|new_sim": {
+      "suspend_and_reverify": "inf",
+      "reverify": "inf",
+      "watchlist": 1.5029551299788684e-05,
+      "n_calib": 39
+    },
+    "enterprise|regular": {
+      "suspend_and_reverify": "inf",
+      "reverify": "inf",
+      "watchlist": 1.4359438329462144e-05,
+      "n_calib": 56
+    },
+    "personal|cold_caller": {
+      "suspend_and_reverify": "inf",
+      "reverify": 0.010934460915255793,
+      "watchlist": 0.001050510074679138,
+      "n_calib": 149
+    },
+    "personal|low_volume": {
+      "suspend_and_reverify": 0.00038667058368407724,
+      "reverify": 0.0001932834846856129,
+      "watchlist": 4.640180099116201e-05,
+      "n_calib": 920
+    },
+    "personal|new_sim": {
+      "suspend_and_reverify": "inf",
+      "reverify": 0.000840880714121142,
+      "watchlist": 2.0629336023185587e-05,
+      "n_calib": 270
+    },
+    "personal|regular": {
+      "suspend_and_reverify": 2.8658176829576066e-05,
+      "reverify": 2.113976900006955e-05,
+      "watchlist": 1.8770870970197994e-05,
+      "n_calib": 3737
+    }
+  }
+}

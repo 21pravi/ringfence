@@ -1,0 +1,677 @@
+{
+  "task_a_scam_sim": {
+    "n_train": 6002,
+    "n_calib": 5787,
+    "n_test": 7955,
+    "n_test_scam": 239,
+    "n_test_evasive": 98,
+    "ablation": {
+      "behavioural": {
+        "pr_auc": 0.9806810198756643,
+        "roc_auc": 0.9985841516080264,
+        "pr_auc_evasive": 0.9208902221921516,
+        "pr_auc_non_evasive": 1.0,
+        "recall_at_fpr_0p1pct": 0.9288702928870293,
+        "recall_at_fpr_1pct": 0.9790794979079498,
+        "recall_evasive_at_fpr_1pct": 0.9489795918367347
+      },
+      "behavioural+provenance": {
+        "pr_auc": 0.8852653824984756,
+        "roc_auc": 0.9914300773700684,
+        "pr_auc_evasive": 0.559314780251392,
+        "pr_auc_non_evasive": 1.0,
+        "recall_at_fpr_0p1pct": 0.7196652719665272,
+        "recall_at_fpr_1pct": 0.8326359832635983,
+        "recall_evasive_at_fpr_1pct": 0.5918367346938775
+      },
+      "full": {
+        "pr_auc": 0.8830779343570557,
+        "roc_auc": 0.9900429689109843,
+        "pr_auc_evasive": 0.5641729023151066,
+        "pr_auc_non_evasive": 0.9999999999999999,
+        "recall_at_fpr_0p1pct": 0.7364016736401674,
+        "recall_at_fpr_1pct": 0.8326359832635983,
+        "recall_evasive_at_fpr_1pct": 0.5918367346938775
+      },
+      "full+EAA": {
+        "pr_auc": 0.9903117490990826,
+        "roc_auc": 0.9996285499239748,
+        "pr_auc_evasive": 0.9502826389874883,
+        "pr_auc_non_evasive": 1.0,
+        "recall_at_fpr_0p1pct": 0.9456066945606695,
+        "recall_at_fpr_1pct": 0.9916317991631799,
+        "recall_evasive_at_fpr_1pct": 0.9795918367346939
+      }
+    },
+    "rules": {
+      "rule_volume_50": {
+        "fpr_personal": 0.0,
+        "fpr_elderly": 0.0,
+        "fpr_new_sim_legit": 0.0,
+        "fpr_field_sales_agent": 0.019230769230769232,
+        "fpr_gig_delivery": 0.125,
+        "fpr_small_business": 0.0,
+        "fpr_registered_telemarketer": 1.0,
+        "fpr_corporate_bulk": 0.0,
+        "recall_digital_arrest": 0.0,
+        "recall_investment_task": 0.330188679245283,
+        "recall_kyc_robocall": 1.0,
+        "recall_simbox_bypass": 0.8235294117647058,
+        "recall_all": 0.4309623430962343,
+        "recall_evasive": 0.0,
+        "recall_non_evasive": 0.7304964539007093,
+        "fpr_all_legit": 0.01931052358735096,
+        "n_flagged_legit": 149
+      },
+      "rule_volume_or_new": {
+        "fpr_personal": 0.0,
+        "fpr_elderly": 0.0,
+        "fpr_new_sim_legit": 0.0,
+        "fpr_field_sales_agent": 0.12980769230769232,
+        "fpr_gig_delivery": 0.38333333333333336,
+        "fpr_small_business": 0.0,
+        "fpr_registered_telemarketer": 1.0,
+        "fpr_corporate_bulk": 0.0,
+        "recall_digital_arrest": 0.15254237288135594,
+        "recall_investment_task": 0.5566037735849056,
+        "recall_kyc_robocall": 1.0,
+        "recall_simbox_bypass": 1.0,
+        "recall_all": 0.5941422594142259,
+        "recall_evasive": 0.1836734693877551,
+        "recall_non_evasive": 0.8794326241134752,
+        "fpr_all_legit": 0.03434421980300674,
+        "n_flagged_legit": 265
+      }
+    },
+    "conformal": {
+      "segment": {
+        "tiers": {
+          "suspend_and_reverify": {
+            "fpr_personal": 0.0,
+            "fpr_elderly": 0.001,
+            "fpr_new_sim_legit": 0.011111111111111112,
+            "fpr_field_sales_agent": 0.057692307692307696,
+            "fpr_gig_delivery": 0.008333333333333333,
+            "fpr_small_business": 0.002777777777777778,
+            "fpr_registered_telemarketer": 0.0,
+            "fpr_corporate_bulk": 0.0,
+            "recall_digital_arrest": 0.8813559322033898,
+            "recall_investment_task": 1.0,
+            "recall_kyc_robocall": 1.0,
+            "recall_simbox_bypass": 1.0,
+            "recall_all": 0.9707112970711297,
+            "recall_evasive": 0.9285714285714286,
+            "recall_non_evasive": 1.0,
+            "fpr_all_legit": 0.0027216174183514776,
+            "n_flagged_legit": 21,
+            "alpha": 0.002,
+            "by_group": {
+              "business": {
+                "n_legit": 720,
+                "false_actions": 4,
+                "fpr": 0.005555555555555556,
+                "fpr_ci95_upper": 0.012667775812819458
+              },
+              "enterprise": {
+                "n_legit": 228,
+                "false_actions": 0,
+                "fpr": 0.0,
+                "fpr_ci95_upper": 0.013053234471903465
+              },
+              "personal": {
+                "n_legit": 6768,
+                "false_actions": 17,
+                "fpr": 0.0025118203309692673,
+                "fpr_ci95_upper": 0.003765250678548399
+              }
+            }
+          },
+          "reverify": {
+            "fpr_personal": 0.0001923076923076923,
+            "fpr_elderly": 0.012,
+            "fpr_new_sim_legit": 0.027777777777777776,
+            "fpr_field_sales_agent": 0.20673076923076922,
+            "fpr_gig_delivery": 0.027777777777777776,
+            "fpr_small_business": 0.002777777777777778,
+            "fpr_registered_telemarketer": 0.0,
+            "fpr_corporate_bulk": 0.0,
+            "recall_digital_arrest": 0.9830508474576272,
+            "recall_investment_task": 1.0,
+            "recall_kyc_robocall": 1.0,
+            "recall_simbox_bypass": 1.0,
+            "recall_all": 0.99581589958159,
+            "recall_evasive": 0.9897959183673469,
+            "recall_non_evasive": 1.0,
+            "fpr_all_legit": 0.00997926386728875,
+            "n_flagged_legit": 77,
+            "alpha": 0.01,
+            "by_group": {
+              "business": {
+                "n_legit": 720,
+                "false_actions": 11,
+                "fpr": 0.015277777777777777,
+                "fpr_ci95_upper": 0.025161623190142576
+              },
+              "enterprise": {
+                "n_legit": 228,
+                "false_actions": 0,
+                "fpr": 0.0,
+                "fpr_ci95_upper": 0.013053234471903465
+              },
+              "personal": {
+                "n_legit": 6768,
+                "false_actions": 66,
+                "fpr": 0.00975177304964539,
+                "fpr_ci95_upper": 0.011955947737250932
+              }
+            }
+          },
+          "watchlist": {
+            "fpr_personal": 0.018461538461538463,
+            "fpr_elderly": 0.068,
+            "fpr_new_sim_legit": 0.08333333333333333,
+            "fpr_field_sales_agent": 0.7211538461538461,
+            "fpr_gig_delivery": 0.12222222222222222,
+            "fpr_small_business": 0.002777777777777778,
+            "fpr_registered_telemarketer": 0.08,
+            "fpr_corporate_bulk": 0.0,
+            "recall_digital_arrest": 1.0,
+            "recall_investment_task": 1.0,
+            "recall_kyc_robocall": 1.0,
+            "recall_simbox_bypass": 1.0,
+            "recall_all": 1.0,
+            "recall_evasive": 1.0,
+            "recall_non_evasive": 1.0,
+            "fpr_all_legit": 0.051451529289787454,
+            "n_flagged_legit": 397,
+            "alpha": 0.05,
+            "by_group": {
+              "business": {
+                "n_legit": 720,
+                "false_actions": 45,
+                "fpr": 0.0625,
+                "fpr_ci95_upper": 0.07941882314037867
+              },
+              "enterprise": {
+                "n_legit": 228,
+                "false_actions": 8,
+                "fpr": 0.03508771929824561,
+                "fpr_ci95_upper": 0.06241781751929804
+              },
+              "personal": {
+                "n_legit": 6768,
+                "false_actions": 344,
+                "fpr": 0.0508274231678487,
+                "fpr_ci95_upper": 0.055438463431131145
+              }
+            }
+          }
+        },
+        "thresholds": {
+          "business": {
+            "suspend_and_reverify": 0.00015477060933231264,
+            "reverify": 0.00010190468284866484,
+            "watchlist": 8.048509953492778e-05,
+            "n_calib": 540
+          },
+          "enterprise": {
+            "suspend_and_reverify": Infinity,
+            "reverify": 0.2418233138892173,
+            "watchlist": 0.002030210204971891,
+            "n_calib": 171
+          },
+          "personal": {
+            "suspend_and_reverify": 0.0008661722839092133,
+            "reverify": 0.00015179090869546602,
+            "watchlist": 2.082887669247399e-05,
+            "n_calib": 5076
+          }
+        }
+      },
+      "segment_x_calling_profile": {
+        "tiers": {
+          "suspend_and_reverify": {
+            "fpr_personal": 0.0015384615384615385,
+            "fpr_elderly": 0.001,
+            "fpr_new_sim_legit": 0.0,
+            "fpr_field_sales_agent": 0.004807692307692308,
+            "fpr_gig_delivery": 0.0,
+            "fpr_small_business": 0.0,
+            "fpr_registered_telemarketer": 0.0,
+            "fpr_corporate_bulk": 0.0,
+            "recall_digital_arrest": 0.559322033898305,
+            "recall_investment_task": 0.03773584905660377,
+            "recall_kyc_robocall": 0.0,
+            "recall_simbox_bypass": 0.0,
+            "recall_all": 0.15481171548117154,
+            "recall_evasive": 0.37755102040816324,
+            "recall_non_evasive": 0.0,
+            "fpr_all_legit": 0.0012960082944530845,
+            "n_flagged_legit": 10,
+            "alpha": 0.002,
+            "by_group": {
+              "business|cold_caller": {
+                "n_legit": 422,
+                "false_actions": 0,
+                "fpr": 0.0,
+                "fpr_ci95_upper": 0.0070737540304455625
+              },
+              "business|low_volume": {
+                "n_legit": 1,
+                "false_actions": 0,
+                "fpr": 0.0,
+                "fpr_ci95_upper": 0.95
+              },
+              "business|new_sim": {
+                "n_legit": 1,
+                "false_actions": 0,
+                "fpr": 0.0,
+                "fpr_ci95_upper": 0.95
+              },
+              "business|regular": {
+                "n_legit": 296,
+                "false_actions": 0,
+                "fpr": 0.0,
+                "fpr_ci95_upper": 0.010069675022077201
+              },
+              "enterprise|cold_caller": {
+                "n_legit": 100,
+                "false_actions": 0,
+                "fpr": 0.0,
+                "fpr_ci95_upper": 0.02951304960703993
+              },
+              "enterprise|new_sim": {
+                "n_legit": 49,
+                "false_actions": 0,
+                "fpr": 0.0,
+                "fpr_ci95_upper": 0.05930601418969706
+              },
+              "enterprise|regular": {
+                "n_legit": 79,
+                "false_actions": 0,
+                "fpr": 0.0,
+                "fpr_ci95_upper": 0.03721067606158026
+              },
+              "personal|cold_caller": {
+                "n_legit": 194,
+                "false_actions": 0,
+                "fpr": 0.0,
+                "fpr_ci95_upper": 0.015323303838732608
+              },
+              "personal|low_volume": {
+                "n_legit": 1177,
+                "false_actions": 1,
+                "fpr": 0.0008496176720475786,
+                "fpr_ci95_upper": 0.0040240666333556906
+              },
+              "personal|new_sim": {
+                "n_legit": 361,
+                "false_actions": 0,
+                "fpr": 0.0,
+                "fpr_ci95_upper": 0.008264090448726766
+              },
+              "personal|regular": {
+                "n_legit": 5036,
+                "false_actions": 9,
+                "fpr": 0.0017871326449563146,
+                "fpr_ci95_upper": 0.00311651339261817
+              }
+            }
+          },
+          "reverify": {
+            "fpr_personal": 0.009423076923076923,
+            "fpr_elderly": 0.013,
+            "fpr_new_sim_legit": 0.011111111111111112,
+            "fpr_field_sales_agent": 0.014423076923076924,
+            "fpr_gig_delivery": 0.013888888888888888,
+            "fpr_small_business": 0.008333333333333333,
+            "fpr_registered_telemarketer": 0.0,
+            "fpr_corporate_bulk": 0.0,
+            "recall_digital_arrest": 1.0,
+            "recall_investment_task": 1.0,
+            "recall_kyc_robocall": 1.0,
+            "recall_simbox_bypass": 1.0,
+            "recall_all": 1.0,
+            "recall_evasive": 1.0,
+            "recall_non_evasive": 1.0,
+            "fpr_all_legit": 0.00997926386728875,
+            "n_flagged_legit": 77,
+            "alpha": 0.01,
+            "by_group": {
+              "business|cold_caller": {
+                "n_legit": 422,
+                "false_actions": 5,
+                "fpr": 0.011848341232227487,
+                "fpr_ci95_upper": 0.024749959885432368
+              },
+              "business|low_volume": {
+                "n_legit": 1,
+                "false_actions": 0,
+                "fpr": 0.0,
+                "fpr_ci95_upper": 0.95
+              },
+              "business|new_sim": {
+                "n_legit": 1,
+                "false_actions": 0,
+                "fpr": 0.0,
+                "fpr_ci95_upper": 0.95
+              },
+              "business|regular": {
+                "n_legit": 296,
+                "false_actions": 3,
+                "fpr": 0.010135135135135136,
+                "fpr_ci95_upper": 0.02598511146384943
+              },
+              "enterprise|cold_caller": {
+                "n_legit": 100,
+                "false_actions": 0,
+                "fpr": 0.0,
+                "fpr_ci95_upper": 0.02951304960703993
+              },
+              "enterprise|new_sim": {
+                "n_legit": 49,
+                "false_actions": 0,
+                "fpr": 0.0,
+                "fpr_ci95_upper": 0.05930601418969706
+              },
+              "enterprise|regular": {
+                "n_legit": 79,
+                "false_actions": 0,
+                "fpr": 0.0,
+                "fpr_ci95_upper": 0.03721067606158026
+              },
+              "personal|cold_caller": {
+                "n_legit": 194,
+                "false_actions": 1,
+                "fpr": 0.005154639175257732,
+                "fpr_ci95_upper": 0.024218223258272095
+              },
+              "personal|low_volume": {
+                "n_legit": 1177,
+                "false_actions": 11,
+                "fpr": 0.009345794392523364,
+                "fpr_ci95_upper": 0.015422057362804154
+              },
+              "personal|new_sim": {
+                "n_legit": 361,
+                "false_actions": 4,
+                "fpr": 0.0110803324099723,
+                "fpr_ci95_upper": 0.025175444399570156
+              },
+              "personal|regular": {
+                "n_legit": 5036,
+                "false_actions": 53,
+                "fpr": 0.010524225575853852,
+                "fpr_ci95_upper": 0.013212496176649238
+              }
+            }
+          },
+          "watchlist": {
+            "fpr_personal": 0.043076923076923075,
+            "fpr_elderly": 0.064,
+            "fpr_new_sim_legit": 0.08333333333333333,
+            "fpr_field_sales_agent": 0.04807692307692308,
+            "fpr_gig_delivery": 0.06944444444444445,
+            "fpr_small_business": 0.016666666666666666,
+            "fpr_registered_telemarketer": 0.05,
+            "fpr_corporate_bulk": 0.0390625,
+            "recall_digital_arrest": 1.0,
+            "recall_investment_task": 1.0,
+            "recall_kyc_robocall": 1.0,
+            "recall_simbox_bypass": 1.0,
+            "recall_all": 1.0,
+            "recall_evasive": 1.0,
+            "recall_non_evasive": 1.0,
+            "fpr_all_legit": 0.04782270606531882,
+            "n_flagged_legit": 369,
+            "alpha": 0.05,
+            "by_group": {
+              "business|cold_caller": {
+                "n_legit": 422,
+                "false_actions": 25,
+                "fpr": 0.05924170616113744,
+                "fpr_ci95_upper": 0.08176136290486603
+              },
+              "business|low_volume": {
+                "n_legit": 1,
+                "false_actions": 0,
+                "fpr": 0.0,
+                "fpr_ci95_upper": 0.95
+              },
+              "business|new_sim": {
+                "n_legit": 1,
+                "false_actions": 0,
+                "fpr": 0.0,
+                "fpr_ci95_upper": 0.95
+              },
+              "business|regular": {
+                "n_legit": 296,
+                "false_actions": 6,
+                "fpr": 0.02027027027027027,
+                "fpr_ci95_upper": 0.039614073247414505
+              },
+              "enterprise|cold_caller": {
+                "n_legit": 100,
+                "false_actions": 5,
+                "fpr": 0.05,
+                "fpr_ci95_upper": 0.10225337764327444
+              },
+              "enterprise|new_sim": {
+                "n_legit": 49,
+                "false_actions": 1,
+                "fpr": 0.02040816326530612,
+                "fpr_ci95_upper": 0.09319247143420123
+              },
+              "enterprise|regular": {
+                "n_legit": 79,
+                "false_actions": 4,
+                "fpr": 0.05063291139240506,
+                "fpr_ci95_upper": 0.11212786779848265
+              },
+              "personal|cold_caller": {
+                "n_legit": 194,
+                "false_actions": 8,
+                "fpr": 0.041237113402061855,
+                "fpr_ci95_upper": 0.07317358701860258
+              },
+              "personal|low_volume": {
+                "n_legit": 1177,
+                "false_actions": 50,
+                "fpr": 0.04248088360237893,
+                "fpr_ci95_upper": 0.05346434808555937
+              },
+              "personal|new_sim": {
+                "n_legit": 361,
+                "false_actions": 30,
+                "fpr": 0.08310249307479224,
+                "fpr_ci95_upper": 0.11103018639097785
+              },
+              "personal|regular": {
+                "n_legit": 5036,
+                "false_actions": 240,
+                "fpr": 0.04765687053216839,
+                "fpr_ci95_upper": 0.052892198790819085
+              }
+            }
+          }
+        },
+        "thresholds": {
+          "business|cold_caller": {
+            "suspend_and_reverify": Infinity,
+            "reverify": 0.00013409033463870402,
+            "watchlist": 8.633716816635104e-05,
+            "n_calib": 325
+          },
+          "business|regular": {
+            "suspend_and_reverify": Infinity,
+            "reverify": 7.050210131931546e-05,
+            "watchlist": 1.9479497713784623e-05,
+            "n_calib": 215
+          },
+          "enterprise|cold_caller": {
+            "suspend_and_reverify": Infinity,
+            "reverify": Infinity,
+            "watchlist": 0.0021803148096558446,
+            "n_calib": 75
+          },
+          "enterprise|low_volume": {
+            "suspend_and_reverify": Infinity,
+            "reverify": Infinity,
+            "watchlist": Infinity,
+            "n_calib": 1
+          },
+          "enterprise|new_sim": {
+            "suspend_and_reverify": Infinity,
+            "reverify": Infinity,
+            "watchlist": 1.5029551299788684e-05,
+            "n_calib": 39
+          },
+          "enterprise|regular": {
+            "suspend_and_reverify": Infinity,
+            "reverify": Infinity,
+            "watchlist": 1.4359438329462144e-05,
+            "n_calib": 56
+          },
+          "personal|cold_caller": {
+            "suspend_and_reverify": Infinity,
+            "reverify": 0.010934460915255793,
+            "watchlist": 0.001050510074679138,
+            "n_calib": 149
+          },
+          "personal|low_volume": {
+            "suspend_and_reverify": 0.00038667058368407724,
+            "reverify": 0.0001932834846856129,
+            "watchlist": 4.640180099116201e-05,
+            "n_calib": 920
+          },
+          "personal|new_sim": {
+            "suspend_and_reverify": Infinity,
+            "reverify": 0.000840880714121142,
+            "watchlist": 2.0629336023185587e-05,
+            "n_calib": 270
+          },
+          "personal|regular": {
+            "suspend_and_reverify": 2.8658176829576066e-05,
+            "reverify": 2.113976900006955e-05,
+            "watchlist": 1.8770870970197994e-05,
+            "n_calib": 3737
+          }
+        }
+      }
+    },
+    "global_threshold_1pct": {
+      "fpr_personal": 0.0,
+      "fpr_elderly": 0.002,
+      "fpr_new_sim_legit": 0.022222222222222223,
+      "fpr_field_sales_agent": 0.10576923076923077,
+      "fpr_gig_delivery": 0.0,
+      "fpr_small_business": 0.0,
+      "fpr_registered_telemarketer": 0.5,
+      "fpr_corporate_bulk": 0.0,
+      "recall_digital_arrest": 0.9661016949152542,
+      "recall_investment_task": 1.0,
+      "recall_kyc_robocall": 1.0,
+      "recall_simbox_bypass": 1.0,
+      "recall_all": 0.9916317991631799,
+      "recall_evasive": 0.9795918367346939,
+      "recall_non_evasive": 1.0,
+      "fpr_all_legit": 0.010627268014515292,
+      "n_flagged_legit": 82,
+      "fpr_segment_personal": 0.004728132387706856,
+      "fpr_segment_business": 0.0,
+      "fpr_segment_enterprise": 0.21929824561403508
+    },
+    "type_model": {
+      "accuracy": 0.803347280334728,
+      "macro_f1": 0.8575757575757577,
+      "accuracy_evasive": 0.5204081632653061
+    },
+    "top_features_gain": {
+      "out_in_ratio": 0.548229911384589,
+      "reciprocity": 0.3414079114219307,
+      "new_callee_frac": 0.05000473098097031,
+      "recharges": 0.02219138381163898,
+      "active_days": 0.013865360169694994,
+      "weekend_ratio": 0.009043524307120604,
+      "in_per_day": 0.004506083209463422,
+      "office_frac": 0.0039050953509929313,
+      "recharge_mean_inr": 0.0021861529345189637,
+      "uniq_callers_per_day": 0.0016488586472523082,
+      "hour_entropy": 0.001471233714986577,
+      "gyration_km": 0.0005178115234101049,
+      "night_frac": 0.00038880290186318585,
+      "top_cell_frac": 0.00020619855402667699,
+      "sms_out_per_day": 0.0001990092187731961
+    }
+  },
+  "task_b_victim_alert": {
+    "candidate_rows": 167668,
+    "positive_rows": 467,
+    "candidate_filter_recall": 0.9453441295546559,
+    "candidate_filter_recall_by_type": {
+      "digital_arrest": 1.0,
+      "investment_task": 0.9333333333333333
+    },
+    "pr_auc_without_cp_risk": 0.7804945183621322,
+    "pr_auc": 0.7940774095411264,
+    "roc_auc": 0.965740936073282,
+    "rule_long_new_number": {
+      "precision": 0.0651685393258427,
+      "recall": 0.14795918367346939,
+      "alerts": 445
+    },
+    "operating_points": {
+      "same_alerts_as_rule": {
+        "alerts": 445,
+        "precision": 0.3752808988764045,
+        "recall": 0.8520408163265306,
+        "recall_by_type": {
+          "investment_task": 0.8209876543209876,
+          "digital_arrest": 1.0
+        },
+        "threshold": -4.338006896373838
+      },
+      "budget_1_per_1000_subscriber_days": {
+        "alerts": 162,
+        "precision": 0.8333333333333334,
+        "recall": 0.6887755102040817,
+        "recall_by_type": {
+          "investment_task": 0.6358024691358025,
+          "digital_arrest": 0.9411764705882353
+        },
+        "threshold": -0.49380299729294197
+      }
+    },
+    "n_test_subscriber_days": 162036,
+    "digital_arrest_caught_on_first_day": 0.9285714285714286,
+    "digital_arrest_sessions_caught_any_day": 0.9285714285714286,
+    "top_features_gain": {
+      "cp_risk": 0.532926453756305,
+      "cp_median_dur": 0.11199462990520904,
+      "cp_fanout_out": 0.07171131283840823,
+      "cp_out_per_day": 0.04854380801762303,
+      "long_min_total": 0.039736408417632645,
+      "n_long_cps": 0.026320867609161736,
+      "sim_age_days": 0.02625246978981697,
+      "cp_fanout_in": 0.023620741617133453,
+      "cp_sim_age": 0.017676388622989578,
+      "cp_inbound_share": 0.016280153203518513
+    }
+  },
+  "ring_discovery": {
+    "n_clusters": 20,
+    "weighted_purity": 0.9126984126984127,
+    "legit_sims_in_clusters": 13,
+    "rings_found": 21,
+    "mean_ring_coverage_by_one_cluster": 1.0,
+    "edge_counts": {
+      "call": 881,
+      "block": 658,
+      "leads": 444,
+      "retailer": 434,
+      "handset": 125
+    },
+    "evasive_rings_found": 9,
+    "evasive_rings_total": 9
+  }
+}
